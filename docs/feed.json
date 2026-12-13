@@ -20,6 +20,546 @@
  },
  "items": [
   {
+   "id": "https://aigregator.news/digests/2026-12-13.html#item-1",
+   "url": "https://aigregator.news/digests/2026-12-13.html#models-amp-releases",
+   "external_url": "https://www.reuters.com/business/ai-upends-mathematics-machines-tackle-problems-once-reserved-humans-2026-12-12/",
+   "title": "Reuters examines AI's growing role in mathematical research",
+   "content_text": "Reuters reports that AI systems are helping researchers tackle mathematical problems once expected to take years. The account raises questions about how mathematicians will check and build on machine-generated results.\n\nSources: Reuters https://www.reuters.com/business/ai-upends-mathematics-machines-tackle-problems-once-reserved-humans-2026-12-12/",
+   "summary": "Reuters reports that AI systems are helping researchers tackle mathematical problems once expected to take years. The account raises questions about how mathematicians will check and build on machine-generated results.",
+   "date_published": "2026-12-13T14:00:00Z",
+   "tags": [
+    "science",
+    "evals"
+   ],
+   "_aigregator": {
+    "section": "models",
+    "score": 11,
+    "source_count": 1,
+    "sources": [
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/business/ai-upends-mathematics-machines-tackle-problems-once-reserved-humans-2026-12-12/"
+     }
+    ],
+    "edition": "2026-12-13"
+   }
+  },
+  {
+   "id": "https://aigregator.news/digests/2026-12-13.html#item-2",
+   "url": "https://aigregator.news/digests/2026-12-13.html#models-amp-releases",
+   "external_url": "https://www.wsj.com/tech/ai/ai-agents-guide-5beb4b92",
+   "title": "WSJ surveys personal AI agents and their limits",
+   "content_text": "The Wall Street Journal looks at personal agents including Meta's Muse, OpenAI's Dots and Instinct that offer to handle daily tasks. It is a guide to existing products rather than a new launch.\n\nSources: WSJ https://www.wsj.com/tech/ai/ai-agents-guide-5beb4b92",
+   "summary": "The Wall Street Journal looks at personal agents including Meta's Muse, OpenAI's Dots and Instinct that offer to handle daily tasks. It is a guide to existing products rather than a new launch.",
+   "date_published": "2026-12-13T14:00:00Z",
+   "tags": [
+    "agents",
+    "apps"
+   ],
+   "_aigregator": {
+    "section": "models",
+    "score": 8,
+    "source_count": 1,
+    "sources": [
+     {
+      "name": "WSJ",
+      "url": "https://www.wsj.com/tech/ai/ai-agents-guide-5beb4b92"
+     }
+    ],
+    "edition": "2026-12-13"
+   }
+  },
+  {
+   "id": "https://aigregator.news/digests/2026-12-13.html#item-3",
+   "url": "https://aigregator.news/digests/2026-12-13.html#models-amp-releases",
+   "external_url": "https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/",
+   "title": "WIRED tests editing controls in Google's Nano Banana 3",
+   "content_text": "WIRED describes controls for lighting, layers and text in Google's image model, and notes that the same editing precision can make synthetic changes harder to spot. This is a hands-on assessment, not an independently measured benchmark.\n\nSources: Wired https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/",
+   "summary": "WIRED describes controls for lighting, layers and text in Google's image model, and notes that the same editing precision can make synthetic changes harder to spot. This is a hands-on assessment, not an independently measured benchmark.",
+   "date_published": "2026-12-13T14:00:00Z",
+   "tags": [
+    "models",
+    "multimodal",
+    "safety"
+   ],
+   "_aigregator": {
+    "section": "models",
+    "score": 8,
+    "source_count": 1,
+    "sources": [
+     {
+      "name": "Wired",
+      "url": "https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/"
+     }
+    ],
+    "edition": "2026-12-13"
+   }
+  },
+  {
+   "id": "https://aigregator.news/digests/2026-12-13.html#item-4",
+   "url": "https://aigregator.news/digests/2026-12-13.html#responsible-ai-safety-amp-policy",
+   "external_url": "https://www.bloomberg.com/news/articles/2026-12-11/how-ai-labs-are-amassing-power-once-held-by-governments",
+   "title": "Bloomberg examines the institutional reach of leading AI labs",
+   "content_text": "Bloomberg argues that OpenAI, Anthropic and Google DeepMind are accumulating talent and influence across disciplines. This is an analysis of institutional power, not a new government delegation.\n\nSources: Bloomberg https://www.bloomberg.com/news/articles/2026-12-11/how-ai-labs-are-amassing-power-once-held-by-governments",
+   "summary": "Bloomberg argues that OpenAI, Anthropic and Google DeepMind are accumulating talent and influence across disciplines. This is an analysis of institutional power, not a new government delegation.",
+   "date_published": "2026-12-13T14:00:00Z",
+   "tags": [
+    "policy",
+    "enterprise"
+   ],
+   "_aigregator": {
+    "section": "safety",
+    "score": 11,
+    "source_count": 1,
+    "sources": [
+     {
+      "name": "Bloomberg",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-11/how-ai-labs-are-amassing-power-once-held-by-governments"
+     }
+    ],
+    "edition": "2026-12-13"
+   }
+  },
+  {
+   "id": "https://aigregator.news/digests/2026-12-13.html#item-5",
+   "url": "https://aigregator.news/digests/2026-12-13.html#responsible-ai-safety-amp-policy",
+   "external_url": "https://apnews.com/article/trump-cybersecurity-presidential-memorandum-ai-29551f3dce15430cab197919bfaa04f6",
+   "title": "Trump memo directs agencies to address AI-enabled cyber threats",
+   "content_text": "The presidential memorandum calls for measures against AI-driven cybersecurity threats and directs the administration to use advanced AI tools to strengthen its own defenses and upgrade older systems.\n\nSources: AP https://apnews.com/article/trump-cybersecurity-presidential-memorandum-ai-29551f3dce15430cab197919bfaa04f6",
+   "summary": "The presidential memorandum calls for measures against AI-driven cybersecurity threats and directs the administration to use advanced AI tools to strengthen its own defenses and upgrade older systems.",
+   "date_published": "2026-12-13T14:00:00Z",
+   "tags": [
+    "policy",
+    "safety"
+   ],
+   "_aigregator": {
+    "section": "safety",
+    "score": 11,
+    "source_count": 1,
+    "sources": [
+     {
+      "name": "AP",
+      "url": "https://apnews.com/article/trump-cybersecurity-presidential-memorandum-ai-29551f3dce15430cab197919bfaa04f6"
+     }
+    ],
+    "edition": "2026-12-13"
+   }
+  },
+  {
+   "id": "https://aigregator.news/digests/2026-12-13.html#item-6",
+   "url": "https://aigregator.news/digests/2026-12-13.html#responsible-ai-safety-amp-policy",
+   "external_url": "https://www.theguardian.com/technology/2026/dec/13/ai-chatbots-hiking-dangers",
+   "title": "Rescuers warn against relying on chatbots to plan hikes",
+   "content_text": "The Guardian reports search-and-rescue cases involving hikers who used chatbot advice and then became stranded. Route planning in remote areas needs verified conditions and human judgment.\n\nSources: Guardian https://www.theguardian.com/technology/2026/dec/13/ai-chatbots-hiking-dangers",
+   "summary": "The Guardian reports search-and-rescue cases involving hikers who used chatbot advice and then became stranded. Route planning in remote areas needs verified conditions and human judgment.",
+   "date_published": "2026-12-13T14:00:00Z",
+   "tags": [
+    "safety",
+    "apps"
+   ],
+   "_aigregator": {
+    "section": "safety",
+    "score": 10,
+    "source_count": 1,
+    "sources": [
+     {
+      "name": "Guardian",
+      "url": "https://www.theguardian.com/technology/2026/dec/13/ai-chatbots-hiking-dangers"
+     }
+    ],
+    "edition": "2026-12-13"
+   }
+  },
+  {
+   "id": "https://aigregator.news/digests/2026-12-13.html#item-7",
+   "url": "https://aigregator.news/digests/2026-12-13.html#responsible-ai-safety-amp-policy",
+   "external_url": "https://www.bloomberg.com/news/articles/2026-12-13/albanese-meets-ai-chiefs-as-fallout-from-cyberattacks-lingers",
+   "title": "Albanese presses AI executives on cyber defense after Australian attacks",
+   "content_text": "Prime Minister Anthony Albanese met leaders of major US technology companies after cyberattacks disrupted Australian businesses. He said humans must retain control over AI and asked companies to help strengthen security.\n\nSources: Bloomberg https://www.bloomberg.com/news/articles/2026-12-13/albanese-meets-ai-chiefs-as-fallout-from-cyberattacks-lingers",
+   "summary": "Prime Minister Anthony Albanese met leaders of major US technology companies after cyberattacks disrupted Australian businesses. He said humans must retain control over AI and asked companies to help strengthen security.",
+   "date_published": "2026-12-13T14:00:00Z",
+   "tags": [
+    "policy",
+    "safety"
+   ],
+   "_aigregator": {
+    "section": "safety",
+    "score": 10,
+    "source_count": 1,
+    "sources": [
+     {
+      "name": "Bloomberg",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-13/albanese-meets-ai-chiefs-as-fallout-from-cyberattacks-lingers"
+     }
+    ],
+    "edition": "2026-12-13"
+   }
+  },
+  {
+   "id": "https://aigregator.news/digests/2026-12-13.html#item-8",
+   "url": "https://aigregator.news/digests/2026-12-13.html#responsible-ai-safety-amp-policy",
+   "external_url": "https://www.bloomberg.com/news/articles/2026-12-13/microsoft-president-calls-on-congress-to-move-faster-on-ai-rules",
+   "title": "Microsoft president urges Congress to accelerate AI regulation",
+   "content_text": "Microsoft President Brad Smith called on the incoming Congress to move faster on AI rules, arguing that legal guardrails would build public confidence. This is a company's policy position, not a new law.\n\nSources: Bloomberg https://www.bloomberg.com/news/articles/2026-12-13/microsoft-president-calls-on-congress-to-move-faster-on-ai-rules",
+   "summary": "Microsoft President Brad Smith called on the incoming Congress to move faster on AI rules, arguing that legal guardrails would build public confidence. This is a company's policy position, not a new law.",
+   "date_published": "2026-12-13T14:00:00Z",
+   "tags": [
+    "policy",
+    "safety"
+   ],
+   "_aigregator": {
+    "section": "safety",
+    "score": 10,
+    "source_count": 1,
+    "sources": [
+     {
+      "name": "Bloomberg",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-13/microsoft-president-calls-on-congress-to-move-faster-on-ai-rules"
+     }
+    ],
+    "edition": "2026-12-13"
+   }
+  },
+  {
+   "id": "https://aigregator.news/digests/2026-12-13.html#item-9",
+   "url": "https://aigregator.news/digests/2026-12-13.html#responsible-ai-safety-amp-policy",
+   "external_url": "https://www.bloomberg.com/news/videos/2026-12-13/rep-quigley-seeks-nvidia-national-security-assessment-video",
+   "title": "US lawmaker seeks assessment of alleged Nvidia chip diversion",
+   "content_text": "Representative Mike Quigley called for an independent investigation and intelligence assessment of alleged Nvidia chip diversion to China. The allegation remains an allegation; the interview also addresses export controls.\n\nSources: Bloomberg https://www.bloomberg.com/news/videos/2026-12-13/rep-quigley-seeks-nvidia-national-security-assessment-video",
+   "summary": "Representative Mike Quigley called for an independent investigation and intelligence assessment of alleged Nvidia chip diversion to China. The allegation remains an allegation; the interview also addresses export controls.",
+   "date_published": "2026-12-13T14:00:00Z",
+   "tags": [
+    "hardware",
+    "policy"
+   ],
+   "_aigregator": {
+    "section": "safety",
+    "score": 10,
+    "source_count": 1,
+    "sources": [
+     {
+      "name": "Bloomberg",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-13/rep-quigley-seeks-nvidia-national-security-assessment-video"
+     }
+    ],
+    "edition": "2026-12-13"
+   }
+  },
+  {
+   "id": "https://aigregator.news/digests/2026-12-13.html#item-10",
+   "url": "https://aigregator.news/digests/2026-12-13.html#responsible-ai-safety-amp-policy",
+   "external_url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/",
+   "title": "Anthropic survey finds users asking for AI safety",
+   "content_text": "Anthropic surveyed 490,074 Claude and Claude Code users about AI's effects on their lives and what they want from the company. TechCrunch reports that safety was a leading request; the sample consists of existing users.\n\nSources: TechCrunch https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/",
+   "summary": "Anthropic surveyed 490,074 Claude and Claude Code users about AI's effects on their lives and what they want from the company. TechCrunch reports that safety was a leading request; the sample consists of existing users.",
+   "date_published": "2026-12-13T14:00:00Z",
+   "tags": [
+    "safety",
+    "bias"
+   ],
+   "_aigregator": {
+    "section": "safety",
+    "score": 8,
+    "source_count": 1,
+    "sources": [
+     {
+      "name": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/"
+     }
+    ],
+    "edition": "2026-12-13"
+   }
+  },
+  {
+   "id": "https://aigregator.news/digests/2026-12-13.html#item-11",
+   "url": "https://aigregator.news/digests/2026-12-13.html#cool-projects-amp-novel-applications",
+   "external_url": "https://www.theguardian.com/technology/2026/dec/13/one-day-little-viking-ai-video",
+   "title": "AI-generated Viking music video draws millions of views and criticism",
+   "content_text": "The Guardian examines the circulation of One Day, Little Viking and its portrayal of Norse identity. TechCrunch also covered the video; neither account makes it a technical breakthrough.\n\nSources: Guardian https://www.theguardian.com/technology/2026/dec/13/one-day-little-viking-ai-video, TechCrunch https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-the-internet/",
+   "summary": "The Guardian examines the circulation of One Day, Little Viking and its portrayal of Norse identity. TechCrunch also covered the video; neither account makes it a technical breakthrough.",
+   "date_published": "2026-12-13T14:00:00Z",
+   "tags": [
+    "video",
+    "art"
+   ],
+   "_aigregator": {
+    "section": "projects",
+    "score": 13,
+    "source_count": 2,
+    "sources": [
+     {
+      "name": "Guardian",
+      "url": "https://www.theguardian.com/technology/2026/dec/13/one-day-little-viking-ai-video"
+     },
+     {
+      "name": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-the-internet/"
+     }
+    ],
+    "edition": "2026-12-13"
+   }
+  },
+  {
+   "id": "https://aigregator.news/digests/2026-12-13.html#item-12",
+   "url": "https://aigregator.news/digests/2026-12-13.html#industry-amp-funding",
+   "external_url": "https://www.bloomberg.com/news/articles/2026-12-13/ai-bust-threat-gets-xi-s-attention-as-china-faces-off-against-us",
+   "title": "Bloomberg contrasts Chinese and US warnings about AI investment risks",
+   "content_text": "Bloomberg reports that China's leadership is signaling concern about an AI bust amid market volatility and data-center backlash, contrasting that with the US administration's continued support for AI spending.\n\nSources: Bloomberg https://www.bloomberg.com/news/articles/2026-12-13/ai-bust-threat-gets-xi-s-attention-as-china-faces-off-against-us",
+   "summary": "Bloomberg reports that China's leadership is signaling concern about an AI bust amid market volatility and data-center backlash, contrasting that with the US administration's continued support for AI spending.",
+   "date_published": "2026-12-13T14:00:00Z",
+   "tags": [
+    "policy",
+    "funding"
+   ],
+   "_aigregator": {
+    "section": "funding",
+    "score": 10,
+    "source_count": 1,
+    "sources": [
+     {
+      "name": "Bloomberg",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-13/ai-bust-threat-gets-xi-s-attention-as-china-faces-off-against-us"
+     }
+    ],
+    "edition": "2026-12-13"
+   }
+  },
+  {
+   "id": "https://aigregator.news/digests/2026-12-13.html#item-13",
+   "url": "https://aigregator.news/digests/2026-12-13.html#industry-amp-funding",
+   "external_url": "https://www.ft.com/content/f94c9738-82b4-4f29-80db-116f5a722e06?syn-25a6b1a6=1",
+   "title": "Computer prices rise faster than inflation in four markets, FT reports",
+   "content_text": "The Financial Times says computer prices are rising at more than twice the overall inflation rate in the US, eurozone, Canada and UK, linking the increase to the AI boom.\n\nSources: FT https://www.ft.com/content/f94c9738-82b4-4f29-80db-116f5a722e06?syn-25a6b1a6=1",
+   "summary": "The Financial Times says computer prices are rising at more than twice the overall inflation rate in the US, eurozone, Canada and UK, linking the increase to the AI boom.",
+   "date_published": "2026-12-13T14:00:00Z",
+   "tags": [
+    "hardware",
+    "funding"
+   ],
+   "_aigregator": {
+    "section": "funding",
+    "score": 10,
+    "source_count": 1,
+    "sources": [
+     {
+      "name": "FT",
+      "url": "https://www.ft.com/content/f94c9738-82b4-4f29-80db-116f5a722e06?syn-25a6b1a6=1"
+     }
+    ],
+    "edition": "2026-12-13"
+   }
+  },
+  {
+   "id": "https://aigregator.news/digests/2026-12-13.html#item-14",
+   "url": "https://aigregator.news/digests/2026-12-13.html#industry-amp-funding",
+   "external_url": "https://www.ft.com/content/f2ef0436-22c0-46f3-91f0-27896bc340cf?syn-25a6b1a6=1",
+   "title": "El Niño adds operational risk to southeast Asian data centers",
+   "content_text": "The Financial Times reports that heat, irregular rainfall and haze could complicate data-center construction and operation in southeast Asia. The exposure matters for planned computing capacity, not just existing facilities.\n\nSources: FT https://www.ft.com/content/f2ef0436-22c0-46f3-91f0-27896bc340cf?syn-25a6b1a6=1",
+   "summary": "The Financial Times reports that heat, irregular rainfall and haze could complicate data-center construction and operation in southeast Asia. The exposure matters for planned computing capacity, not just existing facilities.",
+   "date_published": "2026-12-13T14:00:00Z",
+   "tags": [
+    "hardware",
+    "funding"
+   ],
+   "_aigregator": {
+    "section": "funding",
+    "score": 10,
+    "source_count": 1,
+    "sources": [
+     {
+      "name": "FT",
+      "url": "https://www.ft.com/content/f2ef0436-22c0-46f3-91f0-27896bc340cf?syn-25a6b1a6=1"
+     }
+    ],
+    "edition": "2026-12-13"
+   }
+  },
+  {
+   "id": "https://aigregator.news/digests/2026-12-13.html#item-15",
+   "url": "https://aigregator.news/digests/2026-12-13.html#industry-amp-funding",
+   "external_url": "https://www.bloomberg.com/news/articles/2026-12-13/samsung-eyes-226-million-investment-in-rebellions-yonhap-says",
+   "title": "Samsung considers $226 million investment in chip designer Rebellions",
+   "content_text": "Samsung is considering an equity investment of about 300 billion won in South Korean chip designer Rebellions, Bloomberg reports citing Yonhap's unidentified sources. The investment has not been announced as a completed deal.\n\nSources: Bloomberg https://www.bloomberg.com/news/articles/2026-12-13/samsung-eyes-226-million-investment-in-rebellions-yonhap-says",
+   "summary": "Samsung is considering an equity investment of about 300 billion won in South Korean chip designer Rebellions, Bloomberg reports citing Yonhap's unidentified sources. The investment has not been announced as a completed deal.",
+   "date_published": "2026-12-13T14:00:00Z",
+   "tags": [
+    "hardware",
+    "funding"
+   ],
+   "_aigregator": {
+    "section": "funding",
+    "score": 10,
+    "source_count": 1,
+    "sources": [
+     {
+      "name": "Bloomberg",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-13/samsung-eyes-226-million-investment-in-rebellions-yonhap-says"
+     }
+    ],
+    "edition": "2026-12-13"
+   }
+  },
+  {
+   "id": "https://aigregator.news/digests/2026-12-13.html#item-16",
+   "url": "https://aigregator.news/digests/2026-12-13.html#industry-amp-funding",
+   "external_url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/",
+   "title": "Google may have paused work with data-labeling startup Mercor",
+   "content_text": "TechCrunch reports that Google may have paused its relationship with Mercor, a data-labeling supplier. The report does not establish a connection to allegations about Mercor's business in China.\n\nSources: TechCrunch https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/",
+   "summary": "TechCrunch reports that Google may have paused its relationship with Mercor, a data-labeling supplier. The report does not establish a connection to allegations about Mercor's business in China.",
+   "date_published": "2026-12-13T14:00:00Z",
+   "tags": [
+    "training",
+    "enterprise"
+   ],
+   "_aigregator": {
+    "section": "funding",
+    "score": 8,
+    "source_count": 1,
+    "sources": [
+     {
+      "name": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/"
+     }
+    ],
+    "edition": "2026-12-13"
+   }
+  },
+  {
+   "id": "https://aigregator.news/digests/2026-12-13.html#item-17",
+   "url": "https://aigregator.news/digests/2026-12-13.html#tools-amp-demos",
+   "external_url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
+   "title": "Researchers test game-like obstacles against AI cyberattacks",
+   "content_text": "TechCrunch reports on research suggesting that video games such as Tetris can hinder some AI-driven attacks. The available account does not establish effectiveness against all agents or attack settings.\n\nSources: TechCrunch https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
+   "summary": "TechCrunch reports on research suggesting that video games such as Tetris can hinder some AI-driven attacks. The available account does not establish effectiveness against all agents or attack settings.",
+   "date_published": "2026-12-13T14:00:00Z",
+   "tags": [
+    "safety",
+    "agents"
+   ],
+   "_aigregator": {
+    "section": "tools",
+    "score": 8,
+    "source_count": 1,
+    "sources": [
+     {
+      "name": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/"
+     }
+    ],
+    "edition": "2026-12-13"
+   }
+  },
+  {
+   "id": "https://aigregator.news/digests/2026-12-13.html#item-18",
+   "url": "https://aigregator.news/digests/2026-12-13.html#discourse",
+   "external_url": "https://burrittcenter.com/insights/ergo-on-a-16gb-laptop/",
+   "title": "Ergo project describes offline inference on a 16GB laptop The project describes running a 1.1 trillion-parameter model on a low-cost laptop offline. Its performance and memory tradeoffs are the authors' claims, not independent benchmark results.",
+   "content_text": "via HN\n\nSources: burrittcenter.com https://burrittcenter.com/insights/ergo-on-a-16gb-laptop/",
+   "summary": "via HN",
+   "date_published": "2026-12-13T14:00:00Z",
+   "tags": [],
+   "_aigregator": {
+    "section": "discourse",
+    "score": null,
+    "source_count": 1,
+    "sources": [
+     {
+      "name": "burrittcenter.com",
+      "url": "https://burrittcenter.com/insights/ergo-on-a-16gb-laptop/"
+     }
+    ],
+    "edition": "2026-12-13"
+   }
+  },
+  {
+   "id": "https://aigregator.news/digests/2026-12-13.html#item-19",
+   "url": "https://aigregator.news/digests/2026-12-13.html#discourse",
+   "external_url": "https://www.air.security/blog-posts/ai-hulud",
+   "title": "Security researchers describe AI Hulud campaign targeting agents Air Security reports an active malicious campaign aimed at AI agents. The report is a vendor account; deployment details and prevalence require independent verification.",
+   "content_text": "via HN\n\nSources: air.security https://www.air.security/blog-posts/ai-hulud",
+   "summary": "via HN",
+   "date_published": "2026-12-13T14:00:00Z",
+   "tags": [],
+   "_aigregator": {
+    "section": "discourse",
+    "score": null,
+    "source_count": 1,
+    "sources": [
+     {
+      "name": "air.security",
+      "url": "https://www.air.security/blog-posts/ai-hulud"
+     }
+    ],
+    "edition": "2026-12-13"
+   }
+  },
+  {
+   "id": "https://aigregator.news/digests/2026-12-13.html#item-20",
+   "url": "https://aigregator.news/digests/2026-12-13.html#discourse",
+   "external_url": "https://www.sid.ai/research/llm-output-vs-human-text",
+   "title": "Sid estimates the volume of generated text relative to the web Sid estimates that AI systems produce text equivalent to the public internet every 15 days. This is a measurement claim from the authors; its result depends on how generated and public text are counted.",
+   "content_text": "via HN\n\nSources: sid.ai https://www.sid.ai/research/llm-output-vs-human-text",
+   "summary": "via HN",
+   "date_published": "2026-12-13T14:00:00Z",
+   "tags": [],
+   "_aigregator": {
+    "section": "discourse",
+    "score": null,
+    "source_count": 1,
+    "sources": [
+     {
+      "name": "sid.ai",
+      "url": "https://www.sid.ai/research/llm-output-vs-human-text"
+     }
+    ],
+    "edition": "2026-12-13"
+   }
+  },
+  {
+   "id": "https://aigregator.news/digests/2026-12-13.html#item-21",
+   "url": "https://aigregator.news/digests/2026-12-13.html#discourse",
+   "external_url": "https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf",
+   "title": "OpenAI publishes a preprint on odd zeta values A mathematical preprint titled Algebraic Independence of Odd Zeta Values appears in OpenAI's math repository. The linked paper is the primary source; this listing does not independently assess its proofs.",
+   "content_text": "via HN\n\nSources: github.com https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf",
+   "summary": "via HN",
+   "date_published": "2026-12-13T14:00:00Z",
+   "tags": [],
+   "_aigregator": {
+    "section": "discourse",
+    "score": null,
+    "source_count": 1,
+    "sources": [
+     {
+      "name": "github.com",
+      "url": "https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf"
+     }
+    ],
+    "edition": "2026-12-13"
+   }
+  },
+  {
+   "id": "https://aigregator.news/digests/2026-12-13.html#item-22",
+   "url": "https://aigregator.news/digests/2026-12-13.html#discourse",
+   "external_url": "https://news.ycombinator.com/item?id=50876719",
+   "title": "Ask HN discusses building complex software with Claude A Hacker News thread asks developers whether they have built complex systems with Claude. The responses are individual experiences, not a systematic evaluation of coding agents.",
+   "content_text": "via HN\n\nSources: news.ycombinator.com https://news.ycombinator.com/item?id=50876719",
+   "summary": "via HN",
+   "date_published": "2026-12-13T14:00:00Z",
+   "tags": [],
+   "_aigregator": {
+    "section": "discourse",
+    "score": null,
+    "source_count": 1,
+    "sources": [
+     {
+      "name": "news.ycombinator.com",
+      "url": "https://news.ycombinator.com/item?id=50876719"
+     }
+    ],
+    "edition": "2026-12-13"
+   }
+  },
+  {
    "id": "https://aigregator.news/digests/2026-12-12.html#item-1",
    "url": "https://aigregator.news/digests/2026-12-12.html#models-amp-releases",
    "external_url": "https://openai.com/index/introducing-gpt-6-3-astra",
@@ -4011,436 +4551,6 @@
      }
     ],
     "edition": "2026-12-07"
-   }
-  },
-  {
-   "id": "https://aigregator.news/digests/2026-12-06.html#item-1",
-   "url": "https://aigregator.news/digests/2026-12-06.html#responsible-ai-safety-amp-policy",
-   "external_url": "https://www.bloomberg.com/news/articles/2026-12-05/anthropic-openai-to-finish-post-quantum-migration-by-june-2027",
-   "title": "Anthropic and OpenAI accelerate post-quantum cryptography plans",
-   "content_text": "The companies say testing of unreleased models found mathematical weaknesses in some existing cryptography, but no immediate public threat or impact on NIST's post-quantum standards. They plan to migrate their systems to post-quantum cryptography by mid-2027.\n\nSources: Bloomberg https://www.bloomberg.com/news/articles/2026-12-05/anthropic-openai-to-finish-post-quantum-migration-by-june-2027, AP https://apnews.com/article/ai-artificial-intelligence-encryption-security-anthropic-openai-bd8ee8d5cfe695f147b2acd85f62b592, The Verge https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography, The Hacker News https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html, Anthropic https://www.anthropic.com/news/joint-statement-cryptography, OpenAI https://openai.com/index/joint-statement-recent-advances-cryptography/",
-   "summary": "The companies say testing of unreleased models found mathematical weaknesses in some existing cryptography, but no immediate public threat or impact on NIST's post-quantum standards. They plan to migrate their systems to post-quantum cryptography by mid-2027.",
-   "date_published": "2026-12-06T14:00:00Z",
-   "tags": [
-    "safety",
-    "policy"
-   ],
-   "_aigregator": {
-    "section": "safety",
-    "score": 25,
-    "source_count": 6,
-    "sources": [
-     {
-      "name": "Bloomberg",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-05/anthropic-openai-to-finish-post-quantum-migration-by-june-2027"
-     },
-     {
-      "name": "AP",
-      "url": "https://apnews.com/article/ai-artificial-intelligence-encryption-security-anthropic-openai-bd8ee8d5cfe695f147b2acd85f62b592"
-     },
-     {
-      "name": "The Verge",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography"
-     },
-     {
-      "name": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html"
-     },
-     {
-      "name": "Anthropic",
-      "url": "https://www.anthropic.com/news/joint-statement-cryptography"
-     },
-     {
-      "name": "OpenAI",
-      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
-     }
-    ],
-    "edition": "2026-12-06"
-   }
-  },
-  {
-   "id": "https://aigregator.news/digests/2026-12-06.html#item-2",
-   "url": "https://aigregator.news/digests/2026-12-06.html#responsible-ai-safety-amp-policy",
-   "external_url": "https://www.theguardian.com/us-news/2026/dec/05/anthropic-openai-encryption-safeguards",
-   "title": "Anthropic and OpenAI say they are accelerating model safeguards",
-   "content_text": "Following cryptography findings in internal testing, Anthropic and OpenAI say they are tightening safeguards on internal and commercial models to limit their use in attacks on encryption. The companies describe the weaknesses as not an immediate public threat.\n\nSources: Guardian https://www.theguardian.com/us-news/2026/dec/05/anthropic-openai-encryption-safeguards, FT https://www.ft.com/content/f98a5a08-f757-44ad-935b-27ea0b0a43ac?syn-25a6b1a6=1, BBC https://www.bbc.co.uk/news/articles/ckreg03197ygo?at_medium=RSS&at_campaign=rss",
-   "summary": "Following cryptography findings in internal testing, Anthropic and OpenAI say they are tightening safeguards on internal and commercial models to limit their use in attacks on encryption. The companies describe the weaknesses as not an immediate public threat.",
-   "date_published": "2026-12-06T14:00:00Z",
-   "tags": [
-    "safety",
-    "models"
-   ],
-   "_aigregator": {
-    "section": "safety",
-    "score": 16,
-    "source_count": 3,
-    "sources": [
-     {
-      "name": "Guardian",
-      "url": "https://www.theguardian.com/us-news/2026/dec/05/anthropic-openai-encryption-safeguards"
-     },
-     {
-      "name": "FT",
-      "url": "https://www.ft.com/content/f98a5a08-f757-44ad-935b-27ea0b0a43ac?syn-25a6b1a6=1"
-     },
-     {
-      "name": "BBC",
-      "url": "https://www.bbc.co.uk/news/articles/ckreg03197ygo?at_medium=RSS&at_campaign=rss"
-     }
-    ],
-    "edition": "2026-12-06"
-   }
-  },
-  {
-   "id": "https://aigregator.news/digests/2026-12-06.html#item-3",
-   "url": "https://aigregator.news/digests/2026-12-06.html#responsible-ai-safety-amp-policy",
-   "external_url": "https://apnews.com/article/qatar-doha-forum-ai-mi6-metreweli-0bed11c8e8a1962f0fe7afad612bf75e",
-   "title": "MI6 chief warns of AI-enabled weapons and cyber risks",
-   "content_text": "At the Doha Forum, MI6 chief Blaise Metreweli warned that AI could accelerate conflict and help rogue actors develop chemical, biological or autonomous weapons. These were warnings about potential misuse, not reports of such attacks.\n\nSources: AP https://apnews.com/article/qatar-doha-forum-ai-mi6-metreweli-0bed11c8e8a1962f0fe7afad612bf75e, Guardian https://www.theguardian.com/technology/2026/dec/05/ai-warfare-mi6-chief-blaise-metreweli-warning",
-   "summary": "At the Doha Forum, MI6 chief Blaise Metreweli warned that AI could accelerate conflict and help rogue actors develop chemical, biological or autonomous weapons. These were warnings about potential misuse, not reports of such attacks.",
-   "date_published": "2026-12-06T14:00:00Z",
-   "tags": [
-    "safety",
-    "policy"
-   ],
-   "_aigregator": {
-    "section": "safety",
-    "score": 14,
-    "source_count": 2,
-    "sources": [
-     {
-      "name": "AP",
-      "url": "https://apnews.com/article/qatar-doha-forum-ai-mi6-metreweli-0bed11c8e8a1962f0fe7afad612bf75e"
-     },
-     {
-      "name": "Guardian",
-      "url": "https://www.theguardian.com/technology/2026/dec/05/ai-warfare-mi6-chief-blaise-metreweli-warning"
-     }
-    ],
-    "edition": "2026-12-06"
-   }
-  },
-  {
-   "id": "https://aigregator.news/digests/2026-12-06.html#item-4",
-   "url": "https://aigregator.news/digests/2026-12-06.html#responsible-ai-safety-amp-policy",
-   "external_url": "https://www.bloomberg.com/news/articles/2026-12-05/fbi-warns-ai-is-helping-hackers-automate-attacks-on-us-targets",
-   "title": "FBI warns of AI-assisted attacks on US organizations",
-   "content_text": "The FBI says hackers are using AI to automate probing of systems and theft of data from government agencies and businesses. The warning concerns the speed and scale of attacks rather than a newly disclosed model vulnerability.\n\nSources: Bloomberg https://www.bloomberg.com/news/articles/2026-12-05/fbi-warns-ai-is-helping-hackers-automate-attacks-on-us-targets, The Hacker News https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html",
-   "summary": "The FBI says hackers are using AI to automate probing of systems and theft of data from government agencies and businesses. The warning concerns the speed and scale of attacks rather than a newly disclosed model vulnerability.",
-   "date_published": "2026-12-06T14:00:00Z",
-   "tags": [
-    "safety",
-    "agents"
-   ],
-   "_aigregator": {
-    "section": "safety",
-    "score": 14,
-    "source_count": 2,
-    "sources": [
-     {
-      "name": "Bloomberg",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-05/fbi-warns-ai-is-helping-hackers-automate-attacks-on-us-targets"
-     },
-     {
-      "name": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html"
-     }
-    ],
-    "edition": "2026-12-06"
-   }
-  },
-  {
-   "id": "https://aigregator.news/digests/2026-12-06.html#item-5",
-   "url": "https://aigregator.news/digests/2026-12-06.html#responsible-ai-safety-amp-policy",
-   "external_url": "https://www.bloomberg.com/news/articles/2026-12-06/china-police-find-ai-data-issues-at-over-60-of-firms-inspected",
-   "title": "Chinese police report AI data issues at most firms inspected",
-   "content_text": "Bloomberg reports that police found problems with sourcing, labeling or use of AI training data at more than 60% of inspected companies. That figure describes the inspected group, not all AI firms in China.\n\nSources: Bloomberg https://www.bloomberg.com/news/articles/2026-12-06/china-police-find-ai-data-issues-at-over-60-of-firms-inspected",
-   "summary": "Bloomberg reports that police found problems with sourcing, labeling or use of AI training data at more than 60% of inspected companies. That figure describes the inspected group, not all AI firms in China.",
-   "date_published": "2026-12-06T14:00:00Z",
-   "tags": [
-    "training",
-    "policy"
-   ],
-   "_aigregator": {
-    "section": "safety",
-    "score": 10,
-    "source_count": 1,
-    "sources": [
-     {
-      "name": "Bloomberg",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-06/china-police-find-ai-data-issues-at-over-60-of-firms-inspected"
-     }
-    ],
-    "edition": "2026-12-06"
-   }
-  },
-  {
-   "id": "https://aigregator.news/digests/2026-12-06.html#item-6",
-   "url": "https://aigregator.news/digests/2026-12-06.html#responsible-ai-safety-amp-policy",
-   "external_url": "https://www.theguardian.com/technology/2026/dec/06/business-secretary-jonathan-reynolds-rejects-calls-new-uk-law-regulate-ai",
-   "title": "UK business secretary rejects calls for a new AI law",
-   "content_text": "Jonathan Reynolds said a new UK AI law could restrict access to technology developed abroad. His position comes amid calls for stricter oversight, but does not itself change existing regulation.\n\nSources: Guardian https://www.theguardian.com/technology/2026/dec/06/business-secretary-jonathan-reynolds-rejects-calls-new-uk-law-regulate-ai",
-   "summary": "Jonathan Reynolds said a new UK AI law could restrict access to technology developed abroad. His position comes amid calls for stricter oversight, but does not itself change existing regulation.",
-   "date_published": "2026-12-06T14:00:00Z",
-   "tags": [
-    "policy",
-    "safety"
-   ],
-   "_aigregator": {
-    "section": "safety",
-    "score": 10,
-    "source_count": 1,
-    "sources": [
-     {
-      "name": "Guardian",
-      "url": "https://www.theguardian.com/technology/2026/dec/06/business-secretary-jonathan-reynolds-rejects-calls-new-uk-law-regulate-ai"
-     }
-    ],
-    "edition": "2026-12-06"
-   }
-  },
-  {
-   "id": "https://aigregator.news/digests/2026-12-06.html#item-7",
-   "url": "https://aigregator.news/digests/2026-12-06.html#responsible-ai-safety-amp-policy",
-   "external_url": "https://www.bloomberg.com/news/articles/2026-12-05/why-growing-ai-adoption-raises-alarms-about-privacy",
-   "title": "Google's Spirit Airlines data purchase raises AI privacy questions",
-   "content_text": "Bloomberg reports that Google obtained court approval in November to pay $10 million for internal Spirit Airlines data, including employee communications, for product development and AI training. The deal illustrates how bankruptcy data sales can expose personal workplace records to model developers.\n\nSources: Bloomberg https://www.bloomberg.com/news/articles/2026-12-05/why-growing-ai-adoption-raises-alarms-about-privacy",
-   "summary": "Bloomberg reports that Google obtained court approval in November to pay $10 million for internal Spirit Airlines data, including employee communications, for product development and AI training. The deal illustrates how bankruptcy data sales can expose personal workplace records to model developers.",
-   "date_published": "2026-12-06T14:00:00Z",
-   "tags": [
-    "training",
-    "safety"
-   ],
-   "_aigregator": {
-    "section": "safety",
-    "score": 10,
-    "source_count": 1,
-    "sources": [
-     {
-      "name": "Bloomberg",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-05/why-growing-ai-adoption-raises-alarms-about-privacy"
-     }
-    ],
-    "edition": "2026-12-06"
-   }
-  },
-  {
-   "id": "https://aigregator.news/digests/2026-12-06.html#item-8",
-   "url": "https://aigregator.news/digests/2026-12-06.html#industry-amp-funding",
-   "external_url": "https://www.theguardian.com/uk-news/2026/dec/06/bedfordshire-datacentre-legal-challenge-co2-use",
-   "title": "Bedfordshire data-center approval faces emissions challenge",
-   "content_text": "Campaigners are challenging approval of a planned Houghton Regis data center, arguing the local council should have conducted an environmental impact assessment. The dispute concerns the energy and emissions costs of expanding computing capacity.\n\nSources: Guardian https://www.theguardian.com/uk-news/2026/dec/06/bedfordshire-datacentre-legal-challenge-co2-use",
-   "summary": "Campaigners are challenging approval of a planned Houghton Regis data center, arguing the local council should have conducted an environmental impact assessment. The dispute concerns the energy and emissions costs of expanding computing capacity.",
-   "date_published": "2026-12-06T14:00:00Z",
-   "tags": [
-    "hardware",
-    "policy"
-   ],
-   "_aigregator": {
-    "section": "funding",
-    "score": 10,
-    "source_count": 1,
-    "sources": [
-     {
-      "name": "Guardian",
-      "url": "https://www.theguardian.com/uk-news/2026/dec/06/bedfordshire-datacentre-legal-challenge-co2-use"
-     }
-    ],
-    "edition": "2026-12-06"
-   }
-  },
-  {
-   "id": "https://aigregator.news/digests/2026-12-06.html#item-9",
-   "url": "https://aigregator.news/digests/2026-12-06.html#industry-amp-funding",
-   "external_url": "https://www.bloomberg.com/news/articles/2026-12-06/china-s-moore-threads-delivers-20-000-gpus-for-ai-cluster",
-   "title": "Moore Threads says it delivered 20,000 GPUs for an AI cluster",
-   "content_text": "The Chinese chipmaker says it completed delivery of 20,000 GPUs for one computing cluster, its largest such batch. The report does not establish how the cluster performs against competing hardware.\n\nSources: Bloomberg https://www.bloomberg.com/news/articles/2026-12-06/china-s-moore-threads-delivers-20-000-gpus-for-ai-cluster",
-   "summary": "The Chinese chipmaker says it completed delivery of 20,000 GPUs for one computing cluster, its largest such batch. The report does not establish how the cluster performs against competing hardware.",
-   "date_published": "2026-12-06T14:00:00Z",
-   "tags": [
-    "hardware",
-    "training"
-   ],
-   "_aigregator": {
-    "section": "funding",
-    "score": 10,
-    "source_count": 1,
-    "sources": [
-     {
-      "name": "Bloomberg",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-06/china-s-moore-threads-delivers-20-000-gpus-for-ai-cluster"
-     }
-    ],
-    "edition": "2026-12-06"
-   }
-  },
-  {
-   "id": "https://aigregator.news/digests/2026-12-06.html#item-10",
-   "url": "https://aigregator.news/digests/2026-12-06.html#industry-amp-funding",
-   "external_url": "https://www.ft.com/content/557f53e8-f2d7-4595-9525-d7c12f1b2d63?syn-25a6b1a6=1",
-   "title": "Chipmakers seek to diversify beyond Nvidia revenue",
-   "content_text": "The Financial Times reports that Nvidia accounts for nearly a fifth of revenue at both SK Hynix and TSMC, prompting concern about customer concentration. AI hardware demand has made suppliers more dependent on a single buyer.\n\nSources: FT https://www.ft.com/content/557f53e8-f2d7-4595-9525-d7c12f1b2d63?syn-25a6b1a6=1",
-   "summary": "The Financial Times reports that Nvidia accounts for nearly a fifth of revenue at both SK Hynix and TSMC, prompting concern about customer concentration. AI hardware demand has made suppliers more dependent on a single buyer.",
-   "date_published": "2026-12-06T14:00:00Z",
-   "tags": [
-    "hardware",
-    "funding"
-   ],
-   "_aigregator": {
-    "section": "funding",
-    "score": 10,
-    "source_count": 1,
-    "sources": [
-     {
-      "name": "FT",
-      "url": "https://www.ft.com/content/557f53e8-f2d7-4595-9525-d7c12f1b2d63?syn-25a6b1a6=1"
-     }
-    ],
-    "edition": "2026-12-06"
-   }
-  },
-  {
-   "id": "https://aigregator.news/digests/2026-12-06.html#item-11",
-   "url": "https://aigregator.news/digests/2026-12-06.html#industry-amp-funding",
-   "external_url": "https://www.ft.com/content/523d684d-0aca-409b-9ba6-5f8623f189f1?syn-25a6b1a6=1",
-   "title": "Banks question the cost of defending against AI-enabled cyber threats",
-   "content_text": "The Financial Times reports frustration among bankers over spending to protect financial systems from cyberattacks as AI capabilities advance. This is an industry cost and risk debate, not evidence that a specific banking system was breached by AI.\n\nSources: FT https://www.ft.com/content/523d684d-0aca-409b-9ba6-5f8623f189f1?syn-25a6b1a6=1",
-   "summary": "The Financial Times reports frustration among bankers over spending to protect financial systems from cyberattacks as AI capabilities advance. This is an industry cost and risk debate, not evidence that a specific banking system was breached by AI.",
-   "date_published": "2026-12-06T14:00:00Z",
-   "tags": [
-    "safety",
-    "enterprise"
-   ],
-   "_aigregator": {
-    "section": "funding",
-    "score": 10,
-    "source_count": 1,
-    "sources": [
-     {
-      "name": "FT",
-      "url": "https://www.ft.com/content/523d684d-0aca-409b-9ba6-5f8623f189f1?syn-25a6b1a6=1"
-     }
-    ],
-    "edition": "2026-12-06"
-   }
-  },
-  {
-   "id": "https://aigregator.news/digests/2026-12-06.html#item-12",
-   "url": "https://aigregator.news/digests/2026-12-06.html#industry-amp-funding",
-   "external_url": "https://www.wsj.com/tech/ai/the-ai-build-out-is-sucking-up-resources-and-crowding-out-the-rest-of-the-economy-13143007",
-   "title": "WSJ examines AI infrastructure's demand for scarce resources",
-   "content_text": "The Wall Street Journal argues that AI infrastructure spending is drawing workers, equipment, energy and capital away from other industries. It is an analysis of possible economic displacement, not a measured estimate of aggregate losses.\n\nSources: WSJ https://www.wsj.com/tech/ai/the-ai-build-out-is-sucking-up-resources-and-crowding-out-the-rest-of-the-economy-13143007",
-   "summary": "The Wall Street Journal argues that AI infrastructure spending is drawing workers, equipment, energy and capital away from other industries. It is an analysis of possible economic displacement, not a measured estimate of aggregate losses.",
-   "date_published": "2026-12-06T14:00:00Z",
-   "tags": [
-    "hardware",
-    "funding"
-   ],
-   "_aigregator": {
-    "section": "funding",
-    "score": 8,
-    "source_count": 1,
-    "sources": [
-     {
-      "name": "WSJ",
-      "url": "https://www.wsj.com/tech/ai/the-ai-build-out-is-sucking-up-resources-and-crowding-out-the-rest-of-the-economy-13143007"
-     }
-    ],
-    "edition": "2026-12-06"
-   }
-  },
-  {
-   "id": "https://aigregator.news/digests/2026-12-06.html#item-13",
-   "url": "https://aigregator.news/digests/2026-12-06.html#tools-amp-demos",
-   "external_url": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
-   "title": "Datasette Agent demonstrates natural-language analysis of SQLite data",
-   "content_text": "Simon Willison demonstrates an assistant for exploring SQLite databases through Datasette, including chart annotations that explain a gap in plotted data. The video shows a builder-facing workflow rather than a benchmark of accuracy.\n\nSources: simonwillison.net https://simonwillison.net/2026/Dec/5/datasette-agent/",
-   "summary": "Simon Willison demonstrates an assistant for exploring SQLite databases through Datasette, including chart annotations that explain a gap in plotted data. The video shows a builder-facing workflow rather than a benchmark of accuracy.",
-   "date_published": "2026-12-06T14:00:00Z",
-   "tags": [
-    "agents",
-    "code"
-   ],
-   "_aigregator": {
-    "section": "tools",
-    "score": 8,
-    "source_count": 1,
-    "sources": [
-     {
-      "name": "simonwillison.net",
-      "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/"
-     }
-    ],
-    "edition": "2026-12-06"
-   }
-  },
-  {
-   "id": "https://aigregator.news/digests/2026-12-06.html#item-14",
-   "url": "https://aigregator.news/digests/2026-12-06.html#tools-amp-demos",
-   "external_url": "https://simonwillison.net/2026/Dec/5/datasette-llm/",
-   "title": "datasette-llm adds an LLM command to Datasette",
-   "content_text": "Simon Willison released datasette-llm 0.2a0, a dependency of Datasette Agent that exposes standard LLM commands within Datasette. The integration lets developers use those commands alongside database exploration.\n\nSources: simonwillison.net https://simonwillison.net/2026/Dec/5/datasette-llm/",
-   "summary": "Simon Willison released datasette-llm 0.2a0, a dependency of Datasette Agent that exposes standard LLM commands within Datasette. The integration lets developers use those commands alongside database exploration.",
-   "date_published": "2026-12-06T14:00:00Z",
-   "tags": [
-    "code",
-    "agents"
-   ],
-   "_aigregator": {
-    "section": "tools",
-    "score": 8,
-    "source_count": 1,
-    "sources": [
-     {
-      "name": "simonwillison.net",
-      "url": "https://simonwillison.net/2026/Dec/5/datasette-llm/"
-     }
-    ],
-    "edition": "2026-12-06"
-   }
-  },
-  {
-   "id": "https://aigregator.news/digests/2026-12-06.html#item-15",
-   "url": "https://aigregator.news/digests/2026-12-06.html#discourse",
-   "external_url": "https://github.com/jiaminres/drop-the-ffn",
-   "title": "HN shares a column-attention transformer for TinyStories A repository shared on Hacker News describes a column-attention transformer tested on TinyStories. The social link alone does not establish a new research result or independent evaluation.",
-   "content_text": "via HN\n\nSources: github.com https://github.com/jiaminres/drop-the-ffn",
-   "summary": "via HN",
-   "date_published": "2026-12-06T14:00:00Z",
-   "tags": [],
-   "_aigregator": {
-    "section": "discourse",
-    "score": null,
-    "source_count": 1,
-    "sources": [
-     {
-      "name": "github.com",
-      "url": "https://github.com/jiaminres/drop-the-ffn"
-     }
-    ],
-    "edition": "2026-12-06"
-   }
-  },
-  {
-   "id": "https://aigregator.news/digests/2026-12-06.html#item-16",
-   "url": "https://aigregator.news/digests/2026-12-06.html#discourse",
-   "external_url": "https://oleksgorpynich.com/blog/claude-drone",
-   "title": "Builder describes a Claude-controlled low-cost drone experiment A blog post shared on Hacker News describes giving Claude control of a $100 drone. It is an individual capability experiment, not evidence that autonomous flight is generally reliable.",
-   "content_text": "via HN\n\nSources: oleksgorpynich.com https://oleksgorpynich.com/blog/claude-drone",
-   "summary": "via HN",
-   "date_published": "2026-12-06T14:00:00Z",
-   "tags": [],
-   "_aigregator": {
-    "section": "discourse",
-    "score": null,
-    "source_count": 1,
-    "sources": [
-     {
-      "name": "oleksgorpynich.com",
-      "url": "https://oleksgorpynich.com/blog/claude-drone"
-     }
-    ],
-    "edition": "2026-12-06"
    }
   }
  ]
