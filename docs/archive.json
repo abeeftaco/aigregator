@@ -1,5 +1,30 @@
 [
   {
+    "slug": "2026-12-14",
+    "title": "2026-12-14 :: AI DAILY DIGEST",
+    "themes": [
+      "agents",
+      "safety",
+      "apps",
+      "evals",
+      "policy",
+      "funding",
+      "models",
+      "opensource",
+      "enterprise",
+      "science"
+    ],
+    "sources": [
+      "techcrunch.com",
+      "openai.com",
+      "arxiv.org",
+      "apnews.com",
+      "news.ycombinator.com"
+    ],
+    "diversity_warn": false,
+    "read_min": 9
+  },
+  {
     "slug": "2026-12-13",
     "title": "2026-12-13 :: AI DAILY DIGEST",
     "themes": [
