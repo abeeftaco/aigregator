@@ -1,5 +1,30 @@
 [
   {
+    "slug": "2026-12-15",
+    "title": "2026-12-15 :: AI DAILY DIGEST",
+    "themes": [
+      "agents",
+      "evals",
+      "apps",
+      "enterprise",
+      "models",
+      "inference",
+      "policy",
+      "art",
+      "training",
+      "funding"
+    ],
+    "sources": [
+      "huggingface.co",
+      "theverge.com",
+      "news.ycombinator.com",
+      "arstechnica.com",
+      "arxiv.org"
+    ],
+    "diversity_warn": false,
+    "read_min": 11
+  },
+  {
     "slug": "2026-12-14",
     "title": "2026-12-14 :: AI DAILY DIGEST",
     "themes": [
