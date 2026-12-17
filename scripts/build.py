@@ -10,6 +10,7 @@ Usage:
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
 import os
 import re
 import shutil
@@ -17,11 +18,13 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from edition_gates import Build, rejection
+
 try:
     import markdown  # type: ignore
 except ImportError:
     print(f"ERROR: pip install markdown (interpreter {sys.executable}, prefix {sys.prefix})", file=sys.stderr)
-    sys.exit(1)
+    sys.exit(rejection(Build.DEPENDENCY))
 
 import scoring_policy as scoring
 
@@ -286,6 +289,7 @@ def build_digest_pages() -> list[dict]:
         # Structural URL validation — catch hallucinated/malformed citations
         # (doubled paths, doubled schemes, reddit thread URLs ending in .rss).
         url_issues = validate_citation_urls(text, slug)
+        reasons = {Build.URL_STRUCTURE} if url_issues else set()
         # Live HEAD/GET check of every cited URL — only on the NEWEST digest
         # to keep builds fast. Older digests already passed this check when
         # they were first built and live-link rot is monitored separately
@@ -297,18 +301,20 @@ def build_digest_pages() -> list[dict]:
         # (validate_citation_urls) still run on all digests.
         is_newest = (md == sorted(DIGESTS_DIR.glob("*.md"))[-1])
         if is_newest:
-            url_issues += validate_bluesky_urls(text, slug)
-            url_issues += validate_links_live(text, slug)
+            bluesky = validate_bluesky_urls(text, slug)
+            if bluesky:
+                reasons.add(Build.URL_BLUESKY)
+            url_issues += bluesky
+            url_issues += validate_links_live(text, slug, reasons=reasons)
         if url_issues:
             print(f"[{slug}] ⚠ {len(url_issues)} suspicious citation URL(s):")
             for issue in url_issues:
                 print(f"  {issue}")
             total_warnings += len(url_issues)
             if os.environ.get("AIGREGATOR_STRICT_URLS"):
-                raise SystemExit(
-                    f"[{slug}] strict URL validation failed — "
-                    "fix the citations or unset AIGREGATOR_STRICT_URLS"
-                )
+                message = (f"[{slug}] strict URL validation failed \u2014 "
+                           "fix the citations or unset AIGREGATOR_STRICT_URLS")
+                raise SystemExit(rejection(min(reasons, default=Build.URL_LIVE), message))
         meta = extract_digest_meta(text)
         digests_data.append({"slug": slug, "text": text, "meta": meta, "md_path": md})
 
@@ -928,13 +934,13 @@ BOT_WALLED_SUFFIXES = (
 )
 
 
-def _check_one_url(url: str, label: str, timeout: int = 12) -> tuple[str, str | None]:
-    """HEAD-then-GET fallback. Returns (url, None) on OK or (url, reason)."""
+def _check_one_url(url: str, label: str, timeout: int = 12) -> tuple[Build | None, str | None]:
+    """Return a fixed category separately from the private diagnostic detail."""
     import urllib.parse, urllib.request, urllib.error
     try:
         host = urllib.parse.urlparse(url).netloc.lower()
     except Exception:
-        return url, "unparseable URL"
+        return Build.URL_LIVE, "unparseable URL"
     bot_walled = host in BOT_WALLED_DOMAINS or host.endswith(BOT_WALLED_SUFFIXES)
     headers = {
         "User-Agent": (
@@ -960,25 +966,25 @@ def _check_one_url(url: str, label: str, timeout: int = 12) -> tuple[str, str | 
         status, err = try_method("GET")
 
     if err and status is None:
-        return url, f"transient: {err}"
+        return None, f"transient: {err}"
     if status in (200, 201, 202, 203, 204, 206, 301, 302, 303, 307, 308):
-        return url, None
+        return None, None
     if status in (400, 401, 403, 405, 429):
         if bot_walled:
             # These hosts UA-sniff or reject HEAD (Meta AI serves 400 to
             # non-Chrome UAs; others 401/403/405/429). Real 404/410 still fails.
-            return url, None
+            return None, None
         if status == 400:
-            return url, f"HTTP {status} unexpected"
-        return url, f"HTTP {status} (possible bot wall — verify manually)"
+            return Build.URL_LIVE, f"HTTP {status} unexpected"
+        return Build.URL_ACCESS, f"HTTP {status} (possible bot wall \u2014 verify manually)"
     if status in (404, 410):
-        return url, f"HTTP {status} DEAD"
+        return Build.URL_DEAD, f"HTTP {status} DEAD"
     if status and 500 <= status < 600:
-        return url, f"HTTP {status} server error (transient?)"
-    return url, f"HTTP {status} unexpected"
+        return None, f"HTTP {status} server error (transient?)"
+    return Build.URL_LIVE, f"HTTP {status} unexpected"
 
 
-def validate_links_live(md_text: str, slug: str = "") -> list[str]:
+def validate_links_live(md_text: str, slug: str = "", *, reasons=None) -> list[str]:
     """Live HEAD/GET every non-bsky citation URL. Cached for 7 days to keep
     builds fast. Skipped entirely if AIGREGATOR_SKIP_LIVE_CHECKS=1.
     """
@@ -1015,6 +1021,8 @@ def validate_links_live(md_text: str, slug: str = "") -> list[str]:
             msg = entry.get("issue")
             if msg and ("DEAD" in msg or "HALLUCINATED" in msg):
                 issues.append(f"{slug}: {msg}: [{label}]({url})")
+                if reasons is not None:
+                    reasons.add(Build.URL_LIVE)  # No fresh HTTP status for cached failures.
             continue
         to_check.append((url, label))
 
@@ -1025,8 +1033,9 @@ def validate_links_live(md_text: str, slug: str = "") -> list[str]:
             for fut in as_completed(futs):
                 url, label = futs[fut]
                 try:
-                    _u, problem = fut.result()
+                    reason, problem = fut.result()
                 except Exception as e:
+                    reason = Build.URL_LIVE
                     problem = f"check raised: {e}"
                 cache[url] = {"ts": now, "issue": problem}
                 if not problem:
@@ -1034,6 +1043,8 @@ def validate_links_live(md_text: str, slug: str = "") -> list[str]:
                 if problem.startswith("transient:") or "server error" in problem:
                     continue
                 issues.append(f"{slug}: {problem}: [{label}]({url})")
+                if reasons is not None:
+                    reasons.add(reason or Build.URL_LIVE)
         try:
             import json as _json
             cache_path.write_text(_json.dumps(cache, indent=2, sort_keys=True))
@@ -1675,6 +1686,19 @@ def build_weekly() -> list[dict]:
     return entries
 
 
+@contextmanager
+def _component(component):
+    # Explicit URL rejections use SystemExit and bypass this fallback.
+    try:
+        yield
+    except (UnicodeError, OSError, ImportError):
+        raise  # The entry point has more specific codes for these.
+    except Exception:
+        if os.environ.get('AIGREGATOR_GATE_CODES') != '1':
+            raise
+        raise SystemExit(component) from None
+
+
 def main() -> int:
     DOCS_DIR.mkdir(exist_ok=True)
     (DOCS_DIR / "assets").mkdir(exist_ok=True)
@@ -1684,23 +1708,35 @@ def main() -> int:
     # Ensure no Jekyll
     (DOCS_DIR / ".nojekyll").touch()
 
-    entries = build_digest_pages()
-    build_bbs_manifest(entries)
-    build_index(entries)
-    build_archive(entries)
-    build_about(entries)
-    build_404()
-    build_feeds(entries)
-    import agent_feeds
-    n_items = agent_feeds.build_json_feed(DIGESTS_DIR, DOCS_DIR / "feed.json", SITE_URL)
-    (DOCS_DIR / "llms.txt").write_text(agent_feeds.llms_txt(SITE_URL), encoding="utf-8")
-    print(f"built feed.json ({n_items} stories) + llms.txt")
-    weekly_entries = build_weekly()
-    build_sitemap(entries)
-    build_pwa()
+    with _component(Build.DIGESTS):
+        entries = build_digest_pages()
+    with _component(Build.SITE):
+        build_bbs_manifest(entries)
+        build_index(entries)
+        build_archive(entries)
+        build_about(entries)
+        build_404()
+    with _component(Build.FEEDS):
+        build_feeds(entries)
+        import agent_feeds
+        n_items = agent_feeds.build_json_feed(DIGESTS_DIR, DOCS_DIR / "feed.json", SITE_URL)
+        (DOCS_DIR / "llms.txt").write_text(agent_feeds.llms_txt(SITE_URL), encoding="utf-8")
+        print(f"built feed.json ({n_items} stories) + llms.txt")
+    with _component(Build.WEEKLY):
+        weekly_entries = build_weekly()
+    with _component(Build.METADATA):
+        build_sitemap(entries)
+        build_pwa()
     print(f"built {len(entries)} digest page(s) + {len(weekly_entries)} weekly + feeds + sitemap + 404 + pwa")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except (UnicodeError, OSError, ImportError) as exc:
+        if os.environ.get('AIGREGATOR_GATE_CODES') != '1':
+            raise
+        if isinstance(exc, UnicodeError):
+            sys.exit(Build.ENCODING)
+        sys.exit(Build.IO if isinstance(exc, OSError) else Build.DEPENDENCY)
