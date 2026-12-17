@@ -28,7 +28,10 @@ class DiagnosticTests(unittest.TestCase):
                 messages = payload if isinstance(payload, list) else [payload]
                 def emit(events):
                     return 'printf "%s\\n" ' + shlex.join([json.dumps(e) for e in events]) + '\n'
-                cli.write_text('#!/bin/sh\nread -r first\ncat >/dev/null\n' +
+                cli.write_text('#!/bin/sh\n' +
+                               'for arg do case "$arg" in -p*|--prompt|--prompt=*) exit 2;; esac; done\n' +
+                               'read -r rules && read -r blank && read -r first || exit 2\n' +
+                               'test -n "$rules" && test -z "$blank" || exit 2\ncat >/dev/null\n' +
                                'printf "%s\\n" "${first%% *}" >> "$0.calls"\n' +
                                'if [ "${first%% *}" = HEAD ]; then\n' + emit(headline or []) +
                                'elif [ -f "$0.seen" ]; then\n' + emit(replacement or messages) +
@@ -48,7 +51,8 @@ class DiagnosticTests(unittest.TestCase):
             self.assertNotIn(MARKER, result.stdout + result.stderr)
             self.assertNotIn(temporary, result.stdout + result.stderr)
             if payload is not None:
-                calls = (root / 'copilot.calls').read_text().splitlines()
+                self.assertTrue((root/'copilot.calls').is_file(), 'CLI fixture rejected the stdin contract')
+                calls = (root/'copilot.calls').read_text().splitlines()
                 expected = ['BATCH'] * (2 if retry_code else 1) + (['HEAD'] if success else [])
                 self.assertEqual(calls, expected)
             if retry_code:

@@ -12,6 +12,8 @@ This is a staged cutover. Merging the workflow does **not** enable scheduled gen
 
 ## Isolate a daily input failure
 
+Daily and weekly requests send the safety rules, brief and data as one UTF-8 stdin payload (500,000 bytes maximum, including the rules). [Copilot ignores piped input when `-p` or `--prompt` is set](https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically). After a transport change, run the probe on the new `main` commit before another full preview. Re-running an old job tests the old commit.
+
 Run **AIgregator daily stdin probe** manually on `main`. Unlike the fixed `OK` smoke test, this sends three fictional articles and fresh numeric IDs over stdin through the real daily `batch_prompt`, `ask`, trace parser and batch validator. It invokes the pinned CLI once using the usual metered job token. No retry, source environment, Kagi, real feeds, headline, upload or publication. The workflow does not change the daily editor.
 
 - `PASS articles=3` requires the verified model and zero-tool trace, exact ID coverage, accepted batch structure, and the right sample name in each title or summary. This tests a small input, not full-batch capacity or editorial quality.
