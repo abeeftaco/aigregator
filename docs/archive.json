@@ -1,5 +1,30 @@
 [
   {
+    "slug": "2026-12-16",
+    "title": "2026-12-16 :: AI DAILY DIGEST",
+    "themes": [
+      "policy",
+      "agents",
+      "apps",
+      "voice",
+      "models",
+      "evals",
+      "safety",
+      "training",
+      "hardware",
+      "enterprise"
+    ],
+    "sources": [
+      "theguardian.com",
+      "techcrunch.com",
+      "theverge.com",
+      "news.ycombinator.com",
+      "arxiv.org"
+    ],
+    "diversity_warn": false,
+    "read_min": 8
+  },
+  {
     "slug": "2026-12-15",
     "title": "2026-12-15 :: AI DAILY DIGEST",
     "themes": [
