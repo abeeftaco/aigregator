@@ -7,6 +7,8 @@ import re
 import sys
 from pathlib import Path
 
+from edition_gates import SEO, rejection
+
 DOCS = Path(__file__).resolve().parent.parent / "docs"
 SITE = "https://aigregator.news"
 GC = "https://aigregator.goatcounter.com/count"
@@ -208,9 +210,10 @@ def check_sitemap_and_robots() -> None:
 def main() -> int:
     if not SHELL_PAGES:
         print("FAIL: no pages found to check (did the build run?)")
-        return 1
+        return rejection(SEO.EMPTY)
     for p in SHELL_PAGES:
         check_page(p)
+    reason = SEO.PAGES if failures else SEO.SITEMAP
     check_sitemap_and_robots()
 
     if failures:
@@ -219,7 +222,7 @@ def main() -> int:
             print(f"  - {f}")
         if len(failures) > 40:
             print(f"  ... and {len(failures) - 40} more")
-        return 1
+        return rejection(reason)
     print(f"OK: SEO + analytics verified on {len(SHELL_PAGES)} pages")
     return 0
 

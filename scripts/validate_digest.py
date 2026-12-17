@@ -8,6 +8,7 @@ import re
 import sys
 
 from curate import validate
+from edition_gates import Digest, rejection
 from datetime import datetime, timezone
 from pathlib import Path
 from write_digest import (select_items, SECTION_HEADERS, SECTION_ORDER, signed,
@@ -220,6 +221,7 @@ def main():
 
     digest = args.digest or os.path.join(os.path.dirname(os.path.dirname(__file__)), "digests", f"{args.date}.md")
     reports = []
+    reason = Digest.INPUT
     try:
         items = _load_json(os.path.join(args.run_dir, "digest_items.json"), "digest items")
         curation = _load_json(os.path.join(args.run_dir, "curation.json"), "curation")
@@ -236,16 +238,22 @@ def main():
             raise ValueError("digest inputs have invalid JSON schema")
         with open(digest, encoding="utf-8") as fh:
             markdown = fh.read()
+        reason = Digest.PROVENANCE
         provenance, consumed = check_provenance(args.run_dir, args.date, historical_replay=args.historical_replay)
         source_manifest = _load_json(os.path.join(args.run_dir, 'gather_manifest.json'), 'source manifest')
+        if not provenance['errors']:
+            reason = Digest.MARKDOWN
         artifact = validate_artifact(items, curation, markets, markdown, args.date,
                                      prior_sentiments=read_prior_sentiments(
                                          Path(__file__).resolve().parents[1] / 'digests', args.date),
                                      source_manifest=source_manifest, market_issues=market_issues)
         reports.extend((provenance, artifact))
         if not artifact['errors'] and not provenance['errors']:
+            reason = Digest.LINEAGE
             reports.append(check_lineage(args.run_dir, items, args.date, consumed=consumed))
         if args.docs:
+            if not any(r['errors'] for r in reports):
+                reason = Digest.SURFACES
             reports.append(check_docs(args.docs, digest, args.date))
     except (OSError, ValueError) as exc:
         reports.append({"errors": [str(exc)], "warnings": [], "counts": {}, "limitations": []})
@@ -265,7 +273,7 @@ def main():
         print(f'WARNING: {warning}', file=sys.stderr)
     for error in report["errors"]:
         print(f"ERROR: {error}", file=sys.stderr)
-    return 1 if report["errors"] else 0
+    return rejection(reason) if report["errors"] else 0
 
 
 if __name__ == "__main__":

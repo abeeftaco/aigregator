@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
 import datetime as dt
 import hashlib
 import json
@@ -12,6 +13,7 @@ import sys
 from urllib import request
 
 import actions_editor
+import edition_gates
 import publication_checks
 from project_discovery import _repo_identity
 import verify_run
@@ -29,29 +31,82 @@ def path_for(kind, day):
 
 def install(incoming, dest, sha):
     if incoming.is_symlink() or not incoming.is_file() or not 0 < incoming.stat().st_size <= 500_000:
-        raise ValueError('not a bounded regular file')
+        raise GateError('candidate-file')
     data = incoming.read_bytes()
     if hashlib.sha256(data).hexdigest() != sha or not data.decode('utf-8').startswith('# '):
-        raise ValueError('candidate integrity failure')
+        raise GateError('candidate-integrity')
     with dest.open('xb') as out:
         out.write(data)
 
 
 def confirm_live(kind, target):
-    result = verify_run.evaluate(kind, target, ROOT, dt.datetime.now(dt.timezone.utc), retries=12, delay=15)
-    if result['status'] != 'ok':
-        raise ValueError('live surfaces did not verify')
+    with checking('live-verification'):
+        result = verify_run.evaluate(kind, target, ROOT, dt.datetime.now(dt.timezone.utc), retries=12, delay=15)
+        if result['status'] != 'ok':
+            raise GateError('live-pending' if result['status'] == 'pending' else 'live-verification')
     print(f'{target}: published bytes match the committed edition')
+
+
+_STAGES = {
+    'weekly_ledger.py': 'weekly-ledger', 'merge_score.py': 'merge', 'translate.py': 'translate',
+    'curate.py': 'curate', 'write_digest.py': 'write-digest', 'test_weekly_gate.py': 'weekly-gate',
+    'validate_digest.py': 'source', 'build.py': 'build', 'verify_seo.py': 'seo',
+    'verify_run.py': 'verify-local',
+}
+_REASONS = {
+    'curate': edition_gates.Curate, 'write-digest': edition_gates.Writer,
+    'source': edition_gates.Digest, 'rendered': edition_gates.Digest,
+    'build': edition_gates.Build, 'seo': edition_gates.SEO,
+}
+_KNOWN = set(_STAGES.values()) | set(_REASONS) | {
+    'candidate-file', 'candidate-integrity', 'candidate-output', 'source-output', 'surfaces',
+    'weekly-size', 'weekly-provenance', 'weekly-write', 'live-pending', 'live-verification',
+}
+
+
+class GateError(ValueError):
+    """Only a known stage and its own exit codes can affect the public label."""
+
+    def __init__(self, stage, status=None):
+        self.gate = stage if type(stage) is str and stage in _KNOWN else 'unknown'
+        if status is not None and self.gate in _REASONS:
+            try:
+                reason = _REASONS[self.gate](status)
+            except ValueError:
+                pass  # Signal, crash or unrecognized exit: report just the stage.
+            else:
+                self.gate += '-' + reason.name.lower().replace('_', '-')
+        super().__init__(self.gate)
+
+
+@contextmanager
+def checking(stage):
+    """Label in-process failures without forwarding their messages or tracebacks."""
+    try:
+        yield
+    except GateError:
+        raise
+    except Exception:
+        raise GateError(stage) from None
 
 
 def run(*args, strict=False):
     # No model/service credentials or workflow file commands in validation subprocesses.
     env = {k: os.environ[k] for k in ('PATH', 'HOME', 'AIG_RUN_DIR', 'LANG', 'TMPDIR') if k in os.environ}
+    env['AIGREGATOR_GATE_CODES'] = '1'
     if strict:
         env['AIGREGATOR_STRICT_URLS'] = '1'
+    stage = _STAGES[args[0]]
+    if stage == 'source' and '--docs' in args:
+        stage = 'rendered'
     print('Running', args[0], flush=True)
-    subprocess.run([sys.executable, str(ROOT/'scripts'/args[0]), *args[1:]], cwd=ROOT,
-                   env=env, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        subprocess.run([sys.executable, str(ROOT/'scripts'/args[0]), *args[1:]], cwd=ROOT,
+                       env=env, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except subprocess.CalledProcessError as exc:
+        raise GateError(stage, exc.returncode) from None
+    except OSError:
+        raise GateError(stage) from None
 
 
 def evidence(items):
@@ -89,12 +144,13 @@ def draft(kind, day, folder):
 
 def build(kind, source, *, full=False):
     if kind == 'weekly':
-        if source.stat().st_size < 4096:
-            raise ValueError('truncated roundup')
-        import actions_weekly
-        year, week = source.stem.split('-W')
-        end = dt.date.fromisocalendar(int(year), int(week), 4)
-        actions_weekly.check_written(ROOT, end, source.read_text(encoding='utf-8'))
+        with checking('weekly-provenance'):
+            if source.stat().st_size < 4096:
+                raise GateError('weekly-size')
+            import actions_weekly
+            year, week = source.stem.split('-W')
+            end = dt.date.fromisocalendar(int(year), int(week), 4)
+            actions_weekly.check_written(ROOT, end, source.read_text(encoding='utf-8'))
         run('test_weekly_gate.py', '--compact')
     elif full:
         run('validate_digest.py', '--date', source.stem)
@@ -102,8 +158,9 @@ def build(kind, source, *, full=False):
     if kind == 'daily':
         if full:
             run('validate_digest.py', '--date', source.stem, '--docs', 'docs')
-        if publication_checks.check_docs(ROOT/'docs', source, source.stem)['errors']:
-            raise ValueError('rendered surfaces inconsistent')
+        with checking('surfaces'):
+            if publication_checks.check_docs(ROOT/'docs', source, source.stem)['errors']:
+                raise GateError('surfaces')
     run('verify_seo.py')
     run('verify_run.py', '--kind', kind, '--target', source.stem, '--local')
 
@@ -152,24 +209,29 @@ def main():
             run('curate.py', '--validate')
             run('write_digest.py', '--date', day.isoformat(), '--digests-dir', str(source.parent))
         else:
-            with source.open('xb') as out:
+            with checking('weekly-write'), source.open('xb') as out:
                 out.write((folder/'weekly.md').read_bytes())
         build(kind, source, full=True)
-        data = source.read_bytes()
-        with (folder.parent/'candidate.md').open('xb') as out:
-            out.write(data)
-        with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
-            print('sha=' + hashlib.sha256(data).hexdigest(), file=out)
+        with checking('candidate-output'):
+            data = source.read_bytes()
+            with (folder.parent/'candidate.md').open('xb') as out:
+                out.write(data)
+            with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+                print('sha=' + hashlib.sha256(data).hexdigest(), file=out)
     elif args.phase == 'build':
-        install(folder.parent/'incoming'/'candidate.md', source, os.environ['EXPECTED_SHA'])
+        with checking('candidate-file'):
+            install(folder.parent/'incoming'/'candidate.md', source, os.environ['EXPECTED_SHA'])
         build(kind, source)
-        with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+        with checking('source-output'), open(os.environ['GITHUB_OUTPUT'], 'a') as out:
             print('source=' + str(source.relative_to(ROOT)), file=out)
 
 
 if __name__ == '__main__':
     try:
         main()
+    except GateError as exc:
+        print(f'Edition stage rejected (gate={exc.gate}).', file=sys.stderr)
+        sys.exit(1)
     except Exception as exc:
         # Logs are public. Do not echo model text, URLs, source data, or environment values.
         gate = actions_editor.public_gate(exc)

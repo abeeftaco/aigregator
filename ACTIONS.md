@@ -22,6 +22,20 @@ Run **AIgregator daily stdin probe** manually on `main`. Unlike the fixed `OK` s
 
 Offline: `python -m unittest discover -s tests -p test_actions_stdin_probe.py -v` substitutes a local executable for Copilot. Only a manual run on GitHub tests hosted inference.
 
+## Read a build rejection
+
+Look for `Edition stage rejected (gate=...)` in the failed step. The driver keeps child stdout and stderr out of Actions. It interprets nonzero exits only for the command that ran. The driver opts into extra exit codes with `AIGREGATOR_GATE_CODES=1`; standalone commands keep their normal diagnostics. Do not run a noisy child directly in public CI. An unknown exit or signal reports only the stage. Every rejection still stops the run.
+
+- `curate-input` or `curate-rejected`: check input files or curation rules. `write-digest-curation` and `write-digest-markdown` separate the writer's two checks.
+- `source-*` and `rendered-*`: the first and second `validate_digest.py` passes. The suffix identifies input loading, provenance, Markdown, lineage or built surfaces. `surfaces` is the separate readback, also run on the publisher.
+- `build-url-structure`: malformed citations anywhere in the archive. The newest daily also checks `build-url-bluesky` (lookup or post check), `build-url-dead` (HTTP 404/410), `build-url-access` (unaccepted 401/403/405/429) and `build-url-live` (other live or cached rejection). When several checks fail on one page, the first category in this list wins. A status alone does not prove a reader cannot open the link.
+- `build-encoding`, `build-io`, `build-dependency`: Unicode, OS or import errors. Other rendering exceptions identify the component: `build-digests`, `build-site`, `build-feeds`, `build-weekly` or `build-metadata` (sitemap/PWA).
+- `weekly-write`, `weekly-size`, `weekly-provenance` and `weekly-gate` separate writing, length, checking the actual roundup against its ledger and running the weekly regression checks.
+- `seo-empty`, `seo-pages` and `seo-sitemap` separate missing pages, page metadata/analytics and sitemap/robots checks. `verify-local` checks the built edition on disk.
+- `candidate-output`, `candidate-file`, `candidate-integrity` and `source-output` identify handoff failures. `live-pending` and `live-verification` are **not** publication proof. Inspect the commit and Pages before any retry.
+
+Offline regression: `python -m unittest discover -s tests -p test_build_diagnostics.py -v`. No real searches, model calls or publishing. New labels cannot recover errors from an older run.
+
 ## Runtime boundaries
 
 - Daily: 07:00 `America/Los_Angeles`. Weekly: Thursday 22:00 UTC. Schedules may start late. The separate watchdog checks at 16:17 UTC daily and 23:17 UTC Thursdays. It reports confirmed artifact misses to Issues. A simultaneous edit to `main` aborts publication; inspect before retrying.
