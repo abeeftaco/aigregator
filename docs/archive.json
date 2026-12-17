@@ -1,5 +1,30 @@
 [
   {
+    "slug": "2026-12-17",
+    "title": "2026-12-17 :: AI DAILY DIGEST",
+    "themes": [
+      "policy",
+      "hardware",
+      "agents",
+      "evals",
+      "safety",
+      "models",
+      "training",
+      "funding",
+      "multimodal",
+      "inference"
+    ],
+    "sources": [
+      "ft.com",
+      "huggingface.co",
+      "arxiv.org",
+      "polymarket.com",
+      "bbc.co.uk"
+    ],
+    "diversity_warn": false,
+    "read_min": 10
+  },
+  {
     "slug": "2026-12-16",
     "title": "2026-12-16 :: AI DAILY DIGEST",
     "themes": [
