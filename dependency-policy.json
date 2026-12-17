@@ -37,8 +37,8 @@
       "registry": "https://registry.npmjs.org/@github%2fcopilot/1.0.127",
       "source": "https://github.com/github/copilot-cli/releases/tag/v1.0.127",
       "linux_x64_archive_sha256": "45b89ba5c4ccb245998b6fd389598772dbf2bb74438de1100602bac64dd1b797",
-      "required_command": "copilot -p --model --effort --output-format json --available-tools --disable-builtin-mcps",
-      "validation": "Release API, downloaded archive digest, isolated CLI version and argument parsing, repository advisories and npm audit. Hosted entitlement and event contract require live smoke and dry run."
+      "required_command": "copilot --model MODEL --effort medium --max-ai-credits 60 --disable-builtin-mcps --no-custom-instructions --no-bash-env --no-ask-user --no-color --available-tools=__no_tools__ --output-format json",
+      "validation": "Release API, downloaded archive digest, isolated CLI version and stdin consumption, repository advisories and npm audit. The editor pipes one complete prompt without -p or --prompt. Hosted inference requires the manual stdin probe and a dry run."
     },
     {
       "package": "pagefind",
