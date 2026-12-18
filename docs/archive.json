@@ -1,5 +1,30 @@
 [
   {
+    "slug": "2026-12-18",
+    "title": "2026-12-18 :: AI DAILY DIGEST",
+    "themes": [
+      "agents",
+      "safety",
+      "models",
+      "apps",
+      "enterprise",
+      "science",
+      "voice",
+      "policy",
+      "funding",
+      "training"
+    ],
+    "sources": [
+      "ft.com",
+      "polymarket.com",
+      "bloomberg.com",
+      "theguardian.com",
+      "arxiv.org"
+    ],
+    "diversity_warn": false,
+    "read_min": 11
+  },
+  {
     "slug": "2026-12-17",
     "title": "2026-12-17 :: AI DAILY DIGEST",
     "themes": [
